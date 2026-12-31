@@ -25,7 +25,7 @@
 //   КЛИЕНТ index.html:
 //   6) toggleTrainingDone: пустой created — тост «Отмечено
 //      выполнение» (без «новые сроки»), пулы не растут;
-//   7) SW kipia-v567.
+//   7) SW kipia-v568.
 // ============================================================
 
 const fs = require('fs');
@@ -483,10 +483,10 @@ describe('Task 421 — VM: toggleTrainingDone — 9-ОГЭ без автосоз
 // 4. SW — версия кэша
 // ============================================================
 describe('Task 421 — SW: версия кэша', () => {
-    test('CACHE_VERSION = kipia-v567', () => {
-        assertTrue(SW_SRC.indexOf("CACHE_VERSION = 'kipia-v567'") !== -1,
+    test('CACHE_VERSION = kipia-v568', () => {
+        assertTrue(SW_SRC.indexOf("CACHE_VERSION = 'kipia-v568'") !== -1,
             'SW v648 (Task 421)');
-        assertTrue(SW_SRC.indexOf('kipia-v568') === -1,
+        assertTrue(SW_SRC.indexOf('kipia-v569') === -1,
             'двойной бамп отсутствует');
     });
 });

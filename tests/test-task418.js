@@ -740,10 +740,10 @@ describe('Task 418 — VM: WorkSchedule.toggleTrainingDone', () => {
 // 6. SW — версия кэша
 // ============================================================
 describe('Task 418 — SW: версия кэша', () => {
-    test('CACHE_VERSION = kipia-v567', () => {
-        assertTrue(SW_SRC.indexOf("CACHE_VERSION = 'kipia-v567'") !== -1,
+    test('CACHE_VERSION = kipia-v568', () => {
+        assertTrue(SW_SRC.indexOf("CACHE_VERSION = 'kipia-v568'") !== -1,
             'SW v645 (Task 418)');
-        assertTrue(SW_SRC.indexOf('kipia-v568') === -1,
+        assertTrue(SW_SRC.indexOf('kipia-v569') === -1,
             'двойной бамп отсутствует');
     });
 });

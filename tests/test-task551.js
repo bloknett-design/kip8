@@ -66,8 +66,8 @@ const DEPLOY_SRC = fs.existsSync(DEPLOY_551_PATH)
 // kipia-test-vNNN; неизвестный префикс → SW-ассерты пропускаются
 const PFX_MATCH = INDEX_SRC.match(/const PB_FAV_KEY = '(\w+?)_phonebook_favorites'/);
 const PFX = PFX_MATCH ? PFX_MATCH[1] : null;
-const SW_EXPECTED = { kip8test: 'kipia-test-v758', kip8: 'kipia-v567' }[PFX] || null;
-const SW_NEXT = { kip8test: 'kipia-test-v759', kip8: 'kipia-v568' }[PFX] || null;
+const SW_EXPECTED = { kip8test: 'kipia-test-v758', kip8: 'kipia-v568' }[PFX] || null;
+const SW_NEXT = { kip8test: 'kipia-test-v759', kip8: 'kipia-v569' }[PFX] || null;
 
 // ============================================================
 // Вырезка объекта по балансу фигурных скобок (как Task 550)
@@ -129,7 +129,7 @@ describe('Task 551 — SRC: KipSettingsSync (клиент)', () => {
     test('SRC: белый список KEYS — 14 ключей настроек', () => {
         const keys = clientKeys();
         assertEqual(keys.length, 14, 'ровно 14 ключей: ' + keys.length);
-        ['app-theme', 'kip8_ws_view_v1', 'kip8_ws_cross_v1',
+        ['app-theme', 'kip8_ws_view_v1', 'kip8_ws_hl_mode_v1',
          'kip8_ws_lcd_set_v1', 'buoy_calib_method', 'ws_auto_dn_keys',
          'pinnedSubsections', 'kip8_temp_fav_v1', 'kip8_device_fav_v1',
          'kip8_fav_order_v1', 'kip8_device_fav_notes_v1',
@@ -231,10 +231,11 @@ describe('Task 551 — SRC: KipSettingsSync (клиент)', () => {
         assertTrue(body.indexOf('KipSettingsSync.scheduleSave();') !== -1, 'хук');
     });
 
-    test('SRC: хук в toggleCross (перекрёстная подсветка)', () => {
-        const i = INDEX_SRC.indexOf('toggleCross: function()');
-        const body = INDEX_SRC.slice(i, i + 900);
-        assertTrue(body.indexOf("'kip8_ws_cross_v1'") !== -1, 'ключ креста');
+    // Task 562: toggleCross → setCrossMode (меню режимов), ключ kip8_ws_hl_mode_v1
+    test('SRC: хук в setCrossMode (режим подсветки строк/столбцов)', () => {
+        const i = INDEX_SRC.indexOf('setCrossMode: function(mode)');
+        const body = INDEX_SRC.slice(i, i + 1200);
+        assertTrue(body.indexOf("'kip8_ws_hl_mode_v1'") !== -1, 'ключ режима подсветки');
         assertTrue(body.indexOf('KipSettingsSync.scheduleSave();') !== -1, 'хук');
     });
 
@@ -470,7 +471,7 @@ function loadUSA(env) {
 const SAVE_OK = { token: 'tok', settings: {
     'app-theme': 'dark',
     'kip8_ws_view_v1': 'shift',
-    'kip8_ws_cross_v1': '1',
+    'kip8_ws_hl_mode_v1': 'row',
     'kip8_ws_lcd_set_v1': '{"weather":true}',
     'buoy_calib_method': 'with_buoy',
     'pinnedSubsections': '["dashboard"]',
@@ -637,7 +638,7 @@ describe('Task 551 — VM: сервер (валидация и лимиты)', (
         const s = U.USA.saveMySettings({ token: 'tok', settings: {
             'app-theme': 'x'.repeat(15000),
             'kip8_ws_view_v1': 'x'.repeat(15000),
-            'kip8_ws_cross_v1': 'x'.repeat(15000),
+            'kip8_ws_hl_mode_v1': 'x'.repeat(15000),
             'kip8_ws_lcd_set_v1': 'x'.repeat(15000),
             'buoy_calib_method': 'x'.repeat(15000),
             'pinnedSubsections': 'x'.repeat(15000),
@@ -787,7 +788,7 @@ describe('Task 551 — VM: клиент (_collect)', () => {
         const c = e.KSS._collect();
         assertEqual(c['app-theme'], 'dark', 'тема');
         assertEqual(c['kip8_ws_view_v1'], 'shift', 'вид');
-        assertEqual(c['kip8_ws_cross_v1'], undefined, 'отсутствующий не входит');
+        assertEqual(c['kip8_ws_hl_mode_v1'], undefined, 'отсутствующий не входит');
         assertEqual(c['kip8_session_token'], undefined,
             'токен НИКОГДА не собирается');
     });
@@ -820,14 +821,14 @@ describe('Task 551 — VM: клиент (restore после входа)', () => 
         const e = makeClientEnv551({ serverSettings: {
             'app-theme': 'dark',
             'kip8_ws_view_v1': 'shift',
-            'kip8_ws_cross_v1': '1',
+            'kip8_ws_hl_mode_v1': 'row',
             'pinnedSubsections': '["dashboard"]'
         } });
         e.KSS.restore();
         await flush();
         assertEqual(e.store['app-theme'], 'dark', 'тема записана');
         assertEqual(e.store['kip8_ws_view_v1'], 'shift', 'вид записан');
-        assertEqual(e.store['kip8_ws_cross_v1'], '1', 'крест записан');
+        assertEqual(e.store['kip8_ws_hl_mode_v1'], 'row', 'режим подсветки записан');
         assertEqual(e.apiCalls.length, 1, 'один запрос userSettings.get');
         assertEqual(e.apiCalls[0].action, 'userSettings.get', 'правильный экшен');
         assertEqual(e.apiCalls[0].payload.token, 'tok', 'токен передан');

@@ -43,7 +43,7 @@
 //     → под кнопкой, без бара → прежнее поведение);
 //     _openEventsOnlyPopup (рендер окна, кловер, позиция, без
 //     окна кодов).
-//   SW: kipia-v567.
+//   SW: kipia-v568.
 //
 // Запуск: через tests/run-all.js (require './test-task319.js').
 
@@ -252,13 +252,15 @@ describe('Task 319 — перекрестье: строка и столбец', 
         return { rows: rows, byDay: byDay, wrap: wrap, document: document };
     }
 
-    const CROSS = ['_cellHover', '_rowHover', '_rowClass', '_dayHover', '_dayColClass'];
+    // Task 562: _rowHover/_dayHover гейтятся режимом — гейты в контексте
+    const CROSS = ['_cellHover', '_rowHover', '_rowClass', '_dayHover', '_dayColClass',
+                   '_crossRowOn', '_crossColOn'];
     function makeCrossCtx(dom) {
         const texts = CROSS.map(n => methodText(INDEX_SRC, n)).filter(t => t.length > 0);
         assertEqual(texts.length, CROSS.length, 'все методы найдены');
         const make = new Function('document',
             'return ({' + texts.join('\n') + '\n' +
-            '_hoverDay: null, _hoverRow: null' + '\n});');
+            '_hoverDay: null, _hoverRow: null, _crossMode: "cross"' + '\n});');
         return make(dom.document);
     }
 
@@ -524,10 +526,10 @@ describe('Task 319 — окно кодов и «Мероприятия в это
 // Service Worker
 // ------------------------------------------------------------
 describe('Task 319 — Service Worker', () => {
-    test('SW: версия кэша kipia-v567', () => {
-        assertTrue(SW_SRC.indexOf('kipia-v567') !== -1,
-            'CACHE_VERSION = kipia-v567 (Task 319)');
-        assertFalse(SW_SRC.indexOf('kipia-v568') !== -1,
+    test('SW: версия кэша kipia-v568', () => {
+        assertTrue(SW_SRC.indexOf('kipia-v568') !== -1,
+            'CACHE_VERSION = kipia-v568 (Task 319)');
+        assertFalse(SW_SRC.indexOf('kipia-v569') !== -1,
             'нет лишнего инкремента');
     });
 });

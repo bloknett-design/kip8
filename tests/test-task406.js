@@ -274,10 +274,10 @@ describe('Task 406 — VM: колонки карточки', () => {
 // ============================================================
 describe('Task 406 — SW', () => {
 
-    test('CACHE_VERSION = kipia-v567', () => {
-        assertTrue(SW_SRC.indexOf("CACHE_VERSION = 'kipia-v567'") !== -1,
+    test('CACHE_VERSION = kipia-v568', () => {
+        assertTrue(SW_SRC.indexOf("CACHE_VERSION = 'kipia-v568'") !== -1,
             'SW v633 (Task 406)');
-        assertTrue(SW_SRC.indexOf('kipia-v568') === -1,
+        assertTrue(SW_SRC.indexOf('kipia-v569') === -1,
             'нет забегания вперёд');
     });
 });

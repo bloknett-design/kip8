@@ -171,9 +171,9 @@ describe('Task 557 — санитар', () => {
 
     test('санитар: sw.js — версия кэша поднята (горячее обновление)', () => {
         assertTrue(SW_SRC.indexOf(
-            "const CACHE_VERSION = 'kipia-v567'") !== -1,
+            "const CACHE_VERSION = 'kipia-v568'") !== -1,
             'SW v766 — клиенты обновятся при открытии');
-        assertTrue(SW_SRC.indexOf('kipia-v568') === -1,
+        assertTrue(SW_SRC.indexOf('kipia-v569') === -1,
             'следующей версии нет');
     });
 

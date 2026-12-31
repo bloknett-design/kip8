@@ -23,7 +23,7 @@
 //   Слой 4 — VM клиента: префилл точной парой (раунд-трип),
 //     _applyCellStatus с временами, рендер с временами/полночь/
 //     только часы/не указано.
-//   SW: kipia-v567.
+//   SW: kipia-v568.
 //
 // Запуск: через tests/run-all.js (require './test-task523.js').
 
@@ -669,10 +669,10 @@ describe('Task 523 — VM: _applyCellStatus/_dnDayInfoAt/_renderDnDayInfo', () =
 // 5. SW: версия кэша
 // ============================================================
 describe('Task 523 — SW: версия кэша', () => {
-    test('SW: кэш поднят до kipia-v567 (Task 523)', () => {
-        assertTrue(SW_SRC.indexOf('kipia-v567') !== -1,
-            'SW несёт версию kipia-v567');
-        assertFalse(SW_SRC.indexOf('kipia-v568') !== -1,
+    test('SW: кэш поднят до kipia-v568 (Task 523)', () => {
+        assertTrue(SW_SRC.indexOf('kipia-v568') !== -1,
+            'SW несёт версию kipia-v568');
+        assertFalse(SW_SRC.indexOf('kipia-v569') !== -1,
             'двойного бампа нет');
     });
 });

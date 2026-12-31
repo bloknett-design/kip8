@@ -25,7 +25,7 @@
 //      _setChange, фильтрация источников, persistence localStorage,
 //      регрессия бага календаря (composedPath), toggleCal открывает
 //      ОБА блока, _renderSettings разметка.
-//   D. SW — kipia-v567.
+//   D. SW — kipia-v568.
 //
 // Запуск: через tests/run-all.js (require './test-task531.js').
 
@@ -644,11 +644,11 @@ describe('Task 531 C-3: VM — панель настроек и календар
 // ============================================================
 describe('Task 531 — SW: версия кэша', () => {
 
-    test('sw.js: CACHE_VERSION = kipia-v567', () => {
+    test('sw.js: CACHE_VERSION = kipia-v568', () => {
         const m = SW_SRC.match(/const CACHE_VERSION = '(kipia-v\d+)'/);
         assertTrue(m !== null, 'CACHE_VERSION найден');
-        assertEqual(m[1], 'kipia-v567',
-            'SW поднят до kipia-v567 (index.html менялся — Task 535)');
+        assertEqual(m[1], 'kipia-v568',
+            'SW поднят до kipia-v568 (index.html менялся — Task 535)');
         assertTrue(m[1] !== 'kipia-v544',
             'старая версия kipia-v544 не осталась');
     });

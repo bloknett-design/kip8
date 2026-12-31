@@ -360,10 +360,10 @@ describe('Task 520 — VM: группа «Просроченная выдача 
 // ============================================================
 describe('Task 520 — SW', () => {
 
-    test('SW: kipia-v567', () => {
-        assertTrue(SW_SRC.indexOf("CACHE_VERSION = 'kipia-v567'") !== -1,
-            'версия кэша kipia-v567');
-        assertFalse(SW_SRC.indexOf('kipia-v568') !== -1,
+    test('SW: kipia-v568', () => {
+        assertTrue(SW_SRC.indexOf("CACHE_VERSION = 'kipia-v568'") !== -1,
+            'версия кэша kipia-v568');
+        assertFalse(SW_SRC.indexOf('kipia-v569') !== -1,
             'двойного бампа нет');
     });
 });

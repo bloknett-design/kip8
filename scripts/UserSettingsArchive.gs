@@ -115,7 +115,7 @@ var UserSettingsArchive = {
   ALLOWED_KEYS: {
     'app-theme': true,                // тема (light/dark)
     'kip8_ws_view_v1': true,          // вид табеля (full/shift/day)
-    'kip8_ws_cross_v1': true,         // перекрёстная подсветка (1/0)
+    'kip8_ws_hl_mode_v1': true,        // режим подсветки строк/столбцов табеля (cross/row/col/off; Task 562)
     'kip8_ws_lcd_set_v1': true,       // настройки LCD-информера (JSON)
     'buoy_calib_method': true,        // метод калибровки буёв
     'ws_auto_dn_keys': true,          // реестр авто-«д»/«н» (JSON)

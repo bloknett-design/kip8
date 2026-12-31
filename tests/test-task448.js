@@ -473,11 +473,11 @@ describe('Task 448 — VM: группы, часы, итоги, подписи', 
 // 4. SW — версия кэша
 // ============================================================
 describe('Task 448 — SW', () => {
-    test('SW: кэш поднят до kipia-v567 (Task 448)', () => {
-        assertTrue(SW_SRC.indexOf("CACHE_VERSION = 'kipia-v567'") !== -1,
-            'CACHE_VERSION = kipia-v567');
-        assertTrue(SW_SRC.indexOf('kipia-v568') === -1,
-            'kipia-v568 не существует');
+    test('SW: кэш поднят до kipia-v568 (Task 448)', () => {
+        assertTrue(SW_SRC.indexOf("CACHE_VERSION = 'kipia-v568'") !== -1,
+            'CACHE_VERSION = kipia-v568');
+        assertTrue(SW_SRC.indexOf('kipia-v569') === -1,
+            'kipia-v569 не существует');
         assertTrue(SW_SRC.indexOf('Task 448') !== -1,
             'комментарий Task 448 в истории версий');
     });
