@@ -85,6 +85,19 @@
 
 ## Проверки
 
+- CI (финальные факты): kip8 9f3afe46 (feat) + 4e51d005 (test: адаптация
+  данных-тестов после rebase) — CI Tests **SUCCESS 7908/0** (прогноз
+  7870 + 38 ТОЧЕН), pages build and deployment SUCCESS, Sync content to
+  kip8-desktop SUCCESS, Build Desktop App SUCCESS; live sw.js на Pages =
+  **kipia-v568** (проверено curl'ом); зеркало kip8-desktop c0adffaa — CI
+  Tests SUCCESS **7899/0** (прогноз 7861 + 38 ТОЧЕН), Build Desktop App
+  SUCCESS. Парная kip8test-половина e18e0c2 + b11040f — CI Tests SUCCESS
+  7853/0, Deploy GitHub Pages SUCCESS, Sync SUCCESS; live kipia-test-v771;
+  зеркало kip8test-desktop f160a630 — CI 7810/0.
+- Apps Script PROD: `scripts/UserSettingsArchive.gs` (ALLOWED_KEYS с
+  ключом kip8_ws_hl_mode_v1) в деплой НЕ входил — обновить файл в проекте
+  вручную; до обновления сервер молча отбрасывает ключ (локально режим
+  работает), ошибок в CI/приложении нет.
 - `node tests/run-all.js` → 7908/0.
 - Браузерная проверка `scripts/task562-browser-check.py` (порт 8991, мок
   Apps Script — 3 сотрудника, коды, записи): **55/55** — SW-версия,

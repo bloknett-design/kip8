@@ -2885,3 +2885,35 @@ Stage Summary:
   режим сохраняется локально (в kip8 — и на сервер через Task 551 после
   обновления UserSettingsArchive.gs), прежний «выкл» мигрирует; SW
   kipia-v568, тесты 7908/0, браузерная 55/55.
+
+---
+Task ID: 562 (финализация — факты CI)
+Agent: main (Z.ai)
+
+Work Log:
+  - CI (финальные факты): kip8 9f3afe46 (feat) + 4e51d005 (test: адаптация
+    данных-тестов после rebase) — CI Tests **SUCCESS 7908/0** (прогноз
+    7870 + 38 ТОЧЕН), pages build and deployment SUCCESS, Sync content to
+    kip8-desktop SUCCESS, Build Desktop App SUCCESS; live sw.js на Pages =
+    **kipia-v568** (проверено curl'ом); зеркало kip8-desktop c0adffaa — CI
+    Tests SUCCESS **7899/0** (прогноз 7861 + 38 ТОЧЕН), Build Desktop App
+    SUCCESS. Парная kip8test-половина e18e0c2 + b11040f — CI Tests SUCCESS
+    7853/0, Deploy GitHub Pages SUCCESS, Sync SUCCESS; live kipia-test-v771;
+    зеркало kip8test-desktop f160a630 — CI 7810/0.
+  - Apps Script PROD: `scripts/UserSettingsArchive.gs` (ALLOWED_KEYS с
+    ключом kip8_ws_hl_mode_v1) в деплой НЕ входил — обновить файл в проекте
+    вручную; до обновления сервер молча отбрасывает ключ (локально режим
+    работает), ошибок в CI/приложении нет.
+- Реализация: кнопка-иконка подсветки Табеля стала кнопкой МЕНЮ с четырьмя
+  режимами (перекрестье / только строка / только столбец / без подсветки),
+  режим сохраняется локально (в kip8 — и через Task 551 на сервер после
+  обновления UserSettingsArchive.gs в Apps Script PROD), прежний «выкл»
+  мигрирует; SW поднят (kipia-test-v771 / kipia-v568), доки обновлены.
+
+Stage Summary:
+- Task 562 ЗАКРЫТ в обоих репо одним инкрементом: kip8test CI 7853/0 +
+  зеркало 7810/0 (live kipia-test-v771); kip8 CI 7908/0 + зеркало 7899/0
+  (live kipia-v568), Build Desktop App SUCCESS. Rebase поверх авто-синков
+  декабря 2026 сопровождён адаптацией данных-зависимых тестов (чистый
+  origin/main был 7804/12 в kip8test — дефекты тестов, не кода).
+  Досмотреть: обновить UserSettingsArchive.gs в Apps Script PROD (kip8).
